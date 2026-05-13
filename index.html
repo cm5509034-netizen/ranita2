@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ranita Multiplicadora - Aprende a Multiplicar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Fondo animado -->
+      <div class="background">
+        <div class="clouds">
+          <div class="cloud cloud-1"></div>
+          <div class="cloud cloud-2"></div>
+          <div class="cloud cloud-3"></div>
+        </div>
+        <div class="sun">
+          <div class="sun-face"></div>
+        </div>
+        <div class="grass-bottom"></div>
+      </div>
+
+      <!-- Pantalla de inicio -->
+      <div id="start-screen" class="screen active">
+        <div class="start-content">
+          <h1 class="game-title">
+            <span class="title-line">Ranita</span>
+            <span class="title-line">Multiplicadora</span>
+          </h1>
+
+          <!-- Rana mascota -->
+          <div class="frog-mascot">
+            <div class="rana rana-start">
+              <div class="rana-shadow"></div>
+              <div class="cuerpo">
+                <div class="mancha mancha-1"></div>
+                <div class="mancha mancha-2"></div>
+                <div class="panza"></div>
+              </div>
+              <div class="ojo izq">
+                <div class="ojo-brillo"></div>
+                <div class="pupila">
+                  <div class="pupila-brillo"></div>
+                </div>
+              </div>
+              <div class="ojo der">
+                <div class="ojo-brillo"></div>
+                <div class="pupila">
+                  <div class="pupila-brillo"></div>
+                </div>
+              </div>
+              <div class="mejilla izq"></div>
+              <div class="mejilla der"></div>
+              <div class="boca">
+                <div class="lengua"></div>
+              </div>
+              <div class="pata-trasera izq"></div>
+              <div class="pata-trasera der"></div>
+              <div class="pata-delantera izq"></div>
+              <div class="pata-delantera der"></div>
+            </div>
+          </div>
+
+          <p class="subtitle">Aprende las tablas saltando por la recta numerica</p>
+
+          <div class="table-selector" id="table-section">
+            <p class="selector-label">Elige la tabla que quieres practicar:</p>
+            <div class="table-buttons">
+              <button class="table-btn selected" data-table="2">x2</button>
+              <button class="table-btn" data-table="3">x3</button>
+              <button class="table-btn" data-table="4">x4</button>
+              <button class="table-btn" data-table="5">x5</button>
+              <button class="table-btn" data-table="6">x6</button>
+              <button class="table-btn" data-table="7">x7</button>
+              <button class="table-btn" data-table="8">x8</button>
+              <button class="table-btn" data-table="9">x9</button>
+              <button class="table-btn" data-table="10">x10</button>
+            </div>
+          </div>
+
+          <button id="start-btn" class="start-btn">
+            <span class="btn-content">Comenzar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pantalla de juego -->
+      <div id="game-screen" class="screen">
+        <!-- HUD -->
+        <div class="hud">
+          <div class="hud-card">
+            <span class="hud-emoji">📚</span>
+            <div class="hud-info">
+              <span class="hud-label">Tabla del</span>
+              <span id="current-table" class="hud-value">2</span>
+            </div>
+          </div>
+          <div class="hud-card">
+            <span class="hud-emoji">🎯</span>
+            <div class="hud-info">
+              <span class="hud-label">Pregunta</span>
+              <span id="question-num" class="hud-value">1/10</span>
+            </div>
+          </div>
+          <div class="hud-card">
+            <span class="hud-emoji">⭐</span>
+            <div class="hud-info">
+              <span class="hud-label">Puntos</span>
+              <span id="score" class="hud-value">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pregunta -->
+        <div class="question-container">
+          <div class="question-bubble">
+            <span id="question" class="question-text">2 x 2 = ?</span>
+          </div>
+          <div class="jump-info">
+            <span id="jump-text">La ranita saltara <strong id="jump-count">2</strong> veces de <strong id="jump-size">2</strong> en <strong id="jump-size-2">2</strong></span>
+          </div>
+        </div>
+
+        <!-- Recta numerica -->
+        <div class="number-line-container">
+          <div class="pond-water"></div>
+
+          <!-- Rana del juego -->
+          <div id="frog" class="rana rana-game">
+            <div class="cuerpo">
+              <div class="mancha mancha-1"></div>
+              <div class="mancha mancha-2"></div>
+              <div class="panza"></div>
+            </div>
+            <div class="ojo izq">
+              <div class="ojo-brillo"></div>
+              <div class="pupila">
+                <div class="pupila-brillo"></div>
+              </div>
+            </div>
+            <div class="ojo der">
+              <div class="ojo-brillo"></div>
+              <div class="pupila">
+                <div class="pupila-brillo"></div>
+              </div>
+            </div>
+            <div class="mejilla izq"></div>
+            <div class="mejilla der"></div>
+            <div class="boca"></div>
+            <div class="pata-trasera izq"></div>
+            <div class="pata-trasera der"></div>
+            <div class="pata-delantera izq"></div>
+            <div class="pata-delantera der"></div>
+          </div>
+
+          <div class="number-line" id="number-line">
+            <!-- Los nenufares se generan con JS -->
+          </div>
+        </div>
+
+        <!-- Boton para saltar -->
+        <button id="jump-btn" class="jump-btn">
+          <span>¡Saltar!</span>
+        </button>
+
+        <!-- Resultado -->
+        <div id="result" class="result hidden">
+          <span id="result-text"></span>
+        </div>
+      </div>
+
+      <!-- Pantalla de completado -->
+      <div id="complete-screen" class="screen">
+        <div class="complete-content">
+          <h2 class="complete-title">¡Excelente!</h2>
+          <p class="complete-subtitle">Completaste la tabla del <span id="completed-table">2</span></p>
+
+          <!-- Rana feliz -->
+          <div class="frog-mascot">
+            <div class="rana rana-happy">
+              <div class="rana-shadow"></div>
+              <div class="cuerpo">
+                <div class="panza"></div>
+              </div>
+              <div class="ojo izq">
+                <div class="pupila happy"></div>
+              </div>
+              <div class="ojo der">
+                <div class="pupila happy"></div>
+              </div>
+              <div class="mejilla izq"></div>
+              <div class="mejilla der"></div>
+              <div class="boca happy"></div>
+              <div class="estrella estrella-1">⭐</div>
+              <div class="estrella estrella-2">⭐</div>
+              <div class="estrella estrella-3">⭐</div>
+            </div>
+          </div>
+
+          <div class="final-stats">
+            <div class="stat-card">
+              <span class="stat-emoji">⭐</span>
+              <span class="stat-label">Puntuacion</span>
+              <span id="final-score" class="stat-value">0</span>
+            </div>
+          </div>
+
+          <div class="complete-buttons">
+            <button id="next-table-btn" class="start-btn">
+              <span class="btn-content">Siguiente Tabla</span>
+            </button>
+            <button id="restart-btn" class="start-btn secondary">
+              <span class="btn-content">Elegir Otra Tabla</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
